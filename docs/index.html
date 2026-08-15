@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docs — Company Brain</title>
+  <meta name="description" content="Company Brain documentation: what it is, how it's built, and how to install the backend, desktop app, and the cb CLI." />
+</head>
+<body class="font-sans antialiased">
+  <header class="sticky top-0 z-50 backdrop-blur bg-ink/80 border-b border-border">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 font-semibold tracking-tight">
+        <img src="/favicon.svg" alt="" class="w-7 h-7" />
+        Company Brain
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-white/70">
+        <a href="/#what-is-it" class="hover:text-white">What is it</a>
+        <a href="/#how-it-works" class="hover:text-white">How it works</a>
+        <a href="/docs/" class="text-white">Docs</a>
+        <a href="https://github.com/Omzee15/Company-Brain" class="px-3 py-1.5 rounded-lg border border-border hover:border-white/30 hover:text-white">GitHub</a>
+      </nav>
+      <button id="nav-toggle" class="md:hidden text-white/80" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-nav" class="hidden md:hidden border-t border-border px-6 py-4 flex flex-col gap-4 text-sm text-white/70">
+      <a href="/#what-is-it">What is it</a>
+      <a href="/#how-it-works">How it works</a>
+      <a href="/docs/">Docs</a>
+      <a href="https://github.com/Omzee15/Company-Brain">GitHub</a>
+    </div>
+  </header>
+
+  <div class="max-w-6xl mx-auto px-6 py-12 flex gap-12">
+    <!-- Sidebar -->
+    <aside class="hidden lg:block w-56 shrink-0 sticky top-24 self-start text-sm">
+      <div class="text-xs uppercase tracking-widest text-white/40 mb-3">Overview</div>
+      <nav class="flex flex-col mb-6">
+        <a href="#overview" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">What is Company Brain</a>
+        <a href="#hierarchy" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">The 4-level hierarchy</a>
+        <a href="#architecture" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">Architecture</a>
+      </nav>
+      <div class="text-xs uppercase tracking-widest text-white/40 mb-3">Installation</div>
+      <nav class="flex flex-col mb-6">
+        <a href="#installation" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">Backend + app</a>
+        <a href="#cli-install" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">The cb CLI</a>
+        <a href="#connect-mcp" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">Connect Claude Code</a>
+      </nav>
+      <div class="text-xs uppercase tracking-widest text-white/40 mb-3">Reference</div>
+      <nav class="flex flex-col">
+        <a href="#new-repo-flow" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">New repo flow</a>
+        <a href="#cb-commands" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">cb command reference</a>
+        <a href="#storage" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">What gets stored where</a>
+        <a href="#skill-protocol" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">The skill protocol</a>
+      </nav>
+    </aside>
+
+    <!-- Content -->
+    <main class="min-w-0 flex-1 max-w-3xl">
+      <h1 class="text-4xl font-semibold tracking-tight mb-4">Documentation</h1>
+      <p class="text-white/60 text-lg mb-16">Everything needed to install Company Brain and bind your first repo.</p>
+
+      <section id="overview" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">What is Company Brain</h2>
+        <p class="text-white/70 mb-4 leading-relaxed">
+          Company Brain is a persistent context/memory management platform built for teams
+          working with AI coding agents. Instead of an agent re-deriving your architecture,
+          conventions, and prior decisions from scratch every session — or a human re-typing
+          the same explanation into every new chat — that context lives centrally and is pulled
+          in deliberately, once, by a CLI command.
+        </p>
+        <p class="text-white/70 leading-relaxed">
+          It's built around one idea: <span class="text-white">reads and writes are asymmetric</span>.
+          Writing what an agent did is automatic and cheap — every session reports back.
+          Reading is a deliberate, human-run action (<code class="font-mono text-sm">cb pull</code>) —
+          nobody's agent silently inherits another agent's half-finished context mid-session.
+        </p>
+      </section>
+
+      <section id="hierarchy" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-6">The 4-level hierarchy</h2>
+        <div class="space-y-4">
+          <div class="card p-5">
+            <h3 class="font-medium mb-1">Company Context</h3>
+            <p class="text-sm text-white/60">Org-wide standards — coding conventions, architecture principles, design system. Read-only to agents; edited by humans (leads/PMs) in the app.</p>
+          </div>
+          <div class="card p-5">
+            <h3 class="font-medium mb-1">Project Context</h3>
+            <p class="text-sm text-white/60">What a specific project is supposed to do, its architecture, its expected flow. A project can span multiple repos (a monorepo or a shared library binds several).</p>
+          </div>
+          <div class="card p-5">
+            <h3 class="font-medium mb-1">Feature Context</h3>
+            <p class="text-sm text-white/60">Shared scratch space for one feature, visible to every agent — in every repo — working on it. A feature can be scoped to a project, or independent (org-level, cross-cutting or pre-project work).</p>
+          </div>
+          <div class="card p-5">
+            <h3 class="font-medium mb-1">Agent Context</h3>
+            <p class="text-sm text-white/60">A record of what an agent did, chained to prior agent contexts in the same lineage. This is how a fresh session — after a context-window hand-off — picks up exactly where the last one left off.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">Architecture</h2>
+        <ul class="text-white/70 space-y-3 leading-relaxed">
+          <li><span class="text-white font-medium">Backend</span> — Node/Express + Postgres (Drizzle ORM). Exposes REST, an MCP server, and OAuth 2.1 (for MCP clients that don't want to manage a token by hand).</li>
+          <li><span class="text-white font-medium">Desktop app</span> — Electron client for browsing/editing context documents, switching orgs, and resolving repo bindings visually.</li>
+          <li><span class="text-white font-medium"><code class="font-mono">cb</code> CLI</span> — resolves org/project/feature for a repo and pulls its context to disk. This is what makes onboarding a new repo a single deliberate command instead of a multi-minute back-and-forth with an agent.</li>
+          <li><span class="text-white font-medium">Skill protocol</span> — a <code class="font-mono">SKILL.md</code> that <code class="font-mono">cb init</code> installs into <code class="font-mono">.claude/skills/company-brain/</code>, which Claude Code auto-discovers and follows every session.</li>
+        </ul>
+      </section>
+
+      <section id="installation" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">Installing the backend + desktop app</h2>
+        <p class="text-white/70 mb-4 leading-relaxed">Clone the main repo and run everything with one script:</p>
+        <div class="code-block p-5 mb-4" data-copy>
+          <button class="copy-btn">Copy</button>
+          <code class="whitespace-pre text-white/80">git clone https://github.com/Omzee15/Company-Brain.git
+cd Company-Brain
+cp backend/.env.example backend/.env
+# fill in DATABASE_URL (Postgres/Neon) and JWT_SECRET in backend/.env
+./run.sh</code>
+        </div>
+        <p class="text-white/70 leading-relaxed">
+          <code class="font-mono text-sm">run.sh</code> installs dependencies if needed, applies database migrations,
+          then starts the backend (REST + MCP + OAuth, <code class="font-mono text-sm">:4000</code>) and the
+          Electron desktop app (<code class="font-mono text-sm">:5170</code>) together. Requires
+          <a class="text-accent hover:underline" href="https://pnpm.io/installation">pnpm</a> and a Postgres connection string.
+        </p>
+      </section>
+
+      <section id="cli-install" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">Installing the <code class="font-mono">cb</code> CLI</h2>
+        <div class="code-block p-5 mb-4" data-copy>
+          <button class="copy-btn">Copy</button>
+          <code class="whitespace-pre text-white/80">cd Company-Brain/cli
+pnpm install
+pnpm build
+npm link            # or: pnpm link --global</code>
+        </div>
+        <p class="text-white/70 leading-relaxed">
+          That makes <code class="font-mono text-sm">cb</code> available on your <code class="font-mono text-sm">PATH</code>.
+          Login isn't a required separate step — the first command that needs auth
+          (usually <code class="font-mono text-sm">cb init</code>) will prompt for it inline and remember it
+          globally in <code class="font-mono text-sm">~/.config/company-brain/credentials.json</code>.
+        </p>
+      </section>
+
+      <section id="connect-mcp" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">Connecting Claude Code (MCP)</h2>
+        <p class="text-white/70 mb-4 leading-relaxed">
+          The skill <code class="font-mono text-sm">cb init</code> installs still uses two live MCP calls
+          — creating an agent context, and submitting knowledge updates. Connect once per machine:
+        </p>
+        <div class="code-block p-5" data-copy>
+          <button class="copy-btn">Copy</button>
+          <code class="whitespace-pre text-white/80">claude mcp add --transport http company-brain &lt;backend-url&gt;/mcp \
+  --header "Authorization: Bearer &lt;token&gt;"</code>
+        </div>
+      </section>
+
+      <section id="new-repo-flow" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">Binding a new repo</h2>
+        <div class="code-block p-5 mb-4" data-copy>
+          <button class="copy-btn">Copy</button>
+          <code class="whitespace-pre text-white/80">cd your-repo         # must be a git repo
+cb init               # picks org → project → feature, pulls context
+
+git add .claude/skills/company-brain/SKILL.md
+git commit -m "Add Company Brain skill"</code>
+        </div>
+        <p class="text-white/70 leading-relaxed">
+          Then just start Claude Code (<code class="font-mono text-sm">claude</code>) in that repo — it
+          auto-discovers the skill, reads the local binding and context index, and reports what
+          it connected to in one line before starting on the task.
+        </p>
+      </section>
+
+      <section id="cb-commands" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-6">cb command reference</h2>
+        <div class="overflow-x-auto card">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-white/50 border-b border-border">
+                <th class="p-4 font-medium">Command</th>
+                <th class="p-4 font-medium">What it does</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb login</td><td class="p-4 text-white/70">Authenticates and stores a token globally. Optional — most commands trigger it inline the first time it's needed. <code class="font-mono">--register</code> creates a new account; <code class="font-mono">--backend-url</code> overrides the default.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb init</td><td class="p-4 text-white/70">First-time repo setup. Picks org → project → feature, writes <code class="font-mono">.git/company-brain/config.json</code>, pulls context, and installs <code class="font-mono">.claude/skills/company-brain/SKILL.md</code>.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb status</td><td class="p-4 text-white/70">Login state, bound org/project/feature, and last pull time.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb pull</td><td class="p-4 text-white/70">Re-fetches the latest context for the currently bound project/feature. Nothing pulls automatically — this is deliberate.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb org [switch]</td><td class="p-4 text-white/70">Shows the bound org, or re-picks it (and project/feature) entirely.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb project [switch]</td><td class="p-4 text-white/70">Shows the bound project, or re-picks project + feature within the same org.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb feature</td><td class="p-4 text-white/70">Shows the current feature.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb feature list</td><td class="p-4 text-white/70">Lists project-scoped + independent features, marking the current one.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb feature &lt;name&gt;</td><td class="p-4 text-white/70">Switches to an existing feature by name and re-pulls its context.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">cb feature -b &lt;name&gt;</td><td class="p-4 text-white/70">Creates a new feature and switches to it in one step. Errors if <code class="font-mono">cb init</code> hasn't run yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="storage" class="mb-16 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">What gets stored where</h2>
+        <div class="code-block p-5 mb-4">
+          <code class="whitespace-pre text-white/80">.git/company-brain/
+  config.json          # organizationId/Name, projectId/Name, featureId/Name, agentContextId
+  context/
+    index.json          # titles/categories only, plus recent knowledge updates
+    company/*.md          # one file per company-level doc
+    project/*.md            # one file per project-level doc
+    feature/*.md              # one file per feature-level doc</code>
+        </div>
+        <p class="text-white/70 leading-relaxed">
+          Everything under <code class="font-mono text-sm">.git/company-brain/</code> is local to the clone
+          and never committed — the same principle as <code class="font-mono text-sm">.git/config</code>
+          holding your remote URL. An agent reads <code class="font-mono text-sm">index.json</code> (titles
+          only) first, then opens, selectively, only the specific files relevant to its task —
+          not the entire context dump on every session.
+        </p>
+      </section>
+
+      <section id="skill-protocol" class="mb-8 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">The skill protocol, in short</h2>
+        <ol class="text-white/70 space-y-3 leading-relaxed list-decimal list-inside">
+          <li>Read the local binding (<code class="font-mono text-sm">config.json</code>) — no tool calls, just a file read. If it's missing, tell the user to run <code class="font-mono text-sm">cb init</code> and stop.</li>
+          <li>Read <code class="font-mono text-sm">context/index.json</code>, skim titles, open only the specific docs relevant to the task.</li>
+          <li>Start or resume an Agent Context via one MCP call, chaining to a prior lineage if one exists.</li>
+          <li>Do the work.</li>
+          <li>Offer to save a Chat Context write-up — on request at any time, or by asking after finishing a task.</li>
+          <li>Submit a Knowledge Update — always, before finishing — so the next agent (or a human) knows what happened.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="border-t border-border mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/40">
+      <span>Company Brain</span>
+      <div class="flex gap-6">
+        <a href="/" class="hover:text-white/70">Home</a>
+        <a href="https://github.com/Omzee15/Company-Brain" class="hover:text-white/70">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

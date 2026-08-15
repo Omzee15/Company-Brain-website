@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b0c0f;
+  color: #e7e8ea;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #5b8cff, #8f6bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card {
+  background: #111318;
+  border: 1px solid #22252c;
+  border-radius: 14px;
+}
+
+.code-block {
+  background: #0d0f13;
+  border: 1px solid #22252c;
+  border-radius: 10px;
+  font-family: 'SF Mono', Menlo, ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  position: relative;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #22252c;
+  background: #16181e;
+  color: #a9adb8;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  color: #e7e8ea;
+  border-color: #3a3f4a;
+}
+
+.docs-link.active {
+  color: #e7e8ea;
+  border-left-color: #5b8cff;
+}

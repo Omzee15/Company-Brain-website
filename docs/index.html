@@ -53,6 +53,7 @@
         <a href="#cb-commands" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">cb command reference</a>
         <a href="#storage" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">What gets stored where</a>
         <a href="#skill-protocol" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">The skill protocol</a>
+        <a href="#agent-contexts" class="docs-link border-l-2 border-transparent pl-3 py-1.5 text-white/60 hover:text-white">Agent Contexts &amp; categories</a>
       </nav>
     </aside>
 
@@ -232,6 +233,68 @@ git commit -m "Add Company Brain skill"</code>
           <li>Offer to save a Chat Context write-up — on request at any time, or by asking after finishing a task.</li>
           <li>Submit a Knowledge Update — always, before finishing — so the next agent (or a human) knows what happened.</li>
         </ol>
+      </section>
+
+      <section id="agent-contexts" class="mb-8 scroll-mt-24">
+        <h2 class="text-2xl font-semibold mb-4">Agent Contexts &amp; categories</h2>
+        <p class="text-white/70 mb-4 leading-relaxed">
+          Besides the repo-bound Agent Context created by <code class="font-mono text-sm">cb init</code>,
+          you can save and reload standalone context from <em>any</em> folder — bound or not — owned
+          by you, not a project. These show up in the desktop app's <span class="text-white">Agent
+          Contexts</span> sidebar list.
+        </p>
+        <div class="overflow-x-auto card mb-4">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-white/50 border-b border-border">
+                <th class="p-4 font-medium">Command</th>
+                <th class="p-4 font-medium">What it does</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">/cb-dump-context</td><td class="p-4 text-white/70">Saves a summarized write-up of the current chat as a new unscoped Agent Context.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">/cb-use-context [name]</td><td class="p-4 text-white/70">Loads one back. With no argument, shows a numbered picker of everything you've saved. With a name, jumps straight to the matching one.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">/cb-last-context</td><td class="p-4 text-white/70">Loads your most recently saved context, no picking required.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="font-medium mb-2 mt-6">Categorized by type</h3>
+        <p class="text-white/70 mb-4 leading-relaxed">
+          Every write-up — whether saved via <code class="font-mono text-sm">/cb-dump-context</code> or the
+          repo-bound <code class="font-mono text-sm">/cb-write-agent-context</code> — is tagged with a type,
+          so contexts stay sortable and searchable as they pile up:
+        </p>
+        <div class="overflow-x-auto card mb-4">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-white/50 border-b border-border">
+                <th class="p-4 font-medium">Type</th>
+                <th class="p-4 font-medium">Used for</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-border">
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">decision</td><td class="p-4 text-white/70">A choice that was made, and why.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">flow</td><td class="p-4 text-white/70">A process, sequence, or how-something-works write-up.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">finding</td><td class="p-4 text-white/70">A fact, gotcha, bug, or insight tied to a specific moment.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">topic</td><td class="p-4 text-white/70">Evergreen reference knowledge, likely to be extended later.</td></tr>
+              <tr><td class="p-4 font-mono whitespace-nowrap align-top">dump</td><td class="p-4 text-white/70">Catch-all — used when nothing else fits.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-white/70 leading-relaxed">
+          The agent infers the type from the conversation, or you can say it directly —
+          <code class="font-mono text-sm">/cb-dump-context decision</code>. Under the hood this is just a
+          prefix on the document's <code class="font-mono text-sm">category</code> field, e.g.
+          <code class="font-mono text-sm">decision-2026-08-18-auth-refactor</code> — no separate type system,
+          just a naming convention every write path follows.
+        </p>
+        <h3 class="font-medium mb-2 mt-6">Copying a context's name</h3>
+        <p class="text-white/70 leading-relaxed">
+          In the desktop app, each row under <span class="text-white">Agent Contexts</span> in the sidebar
+          has a copy button next to it. Click it to copy that context's exact name to your clipboard, then
+          paste it straight into <code class="font-mono text-sm">/cb-use-context &lt;name&gt;</code> — no need
+          to retype it or hunt through the numbered picker.
+        </p>
       </section>
     </main>
   </div>
